@@ -1,0 +1,151 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/merchant_ui.gd" id="1_merchant_ui"]
+
+[node name="MerchantUI" type="CanvasLayer"]
+process_mode = 3
+layer = 8
+script = ExtResource("1_merchant_ui")
+
+[node name="Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.05, 0.76)
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Overlay/CenterContainer"]
+custom_minimum_size = Vector2(560, 380)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Overlay/CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "ZİNDAN TÜCCARI"
+
+[node name="CoinsLabel" type="Label" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/HeaderRow"]
+modulate = Color(1, 0.88, 0.35, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Altın: 0"
+horizontal_alignment = 2
+
+[node name="SubtitleLabel" type="Label" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer"]
+modulate = Color(0.82, 0.82, 0.88, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Zindandan topladığın altınlarla ekipmanını güçlendir."
+
+[node name="TopSeparator" type="HSeparator" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="DamageRow" type="HBoxContainer" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Info" type="VBoxContainer" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/DamageRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/DamageRow/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Kılıç Bileme (Sev. 0/3)"
+
+[node name="DetailLabel" type="Label" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/DamageRow/Info"]
+modulate = Color(0.78, 0.84, 0.9, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Saldırı Hasarı: 25 -> 30 (+5)"
+
+[node name="BuyButton" type="Button" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/DamageRow"]
+custom_minimum_size = Vector2(128, 44)
+layout_mode = 2
+text = "5 Altın"
+
+[node name="HPRow" type="HBoxContainer" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Info" type="VBoxContainer" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/HPRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/HPRow/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Zırh Takviyesi (Sev. 0/3)"
+
+[node name="DetailLabel" type="Label" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/HPRow/Info"]
+modulate = Color(0.78, 0.84, 0.9, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Max Can: 100 -> 120 (+20 & İyileşme)"
+
+[node name="BuyButton" type="Button" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/HPRow"]
+custom_minimum_size = Vector2(128, 44)
+layout_mode = 2
+text = "5 Altın"
+
+[node name="DashRow" type="HBoxContainer" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Info" type="VBoxContainer" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/DashRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/DashRow/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Çevik Adım (Sev. 0/3)"
+
+[node name="DetailLabel" type="Label" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/DashRow/Info"]
+modulate = Color(0.78, 0.84, 0.9, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Dash Bekleme: 1.2 sn -> 1.0 sn (-0.2 sn)"
+
+[node name="BuyButton" type="Button" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer/DashRow"]
+custom_minimum_size = Vector2(128, 44)
+layout_mode = 2
+text = "4 Altın"
+
+[node name="BottomSeparator" type="HSeparator" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="FeedbackLabel" type="Label" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="Overlay/CenterContainer/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Kapat [Esc]"

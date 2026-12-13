@@ -1,0 +1,22 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/levels/Level1.tscn" id="2_level1"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/EndScreen.tscn" id="5_end"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MerchantUI.tscn" id="6_merchant_ui"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="Level1" parent="." instance=ExtResource("2_level1")]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 5.5)
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="EndScreen" parent="." instance=ExtResource("5_end")]
+
+[node name="MerchantUI" parent="." instance=ExtResource("6_merchant_ui")]

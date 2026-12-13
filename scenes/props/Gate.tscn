@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/gate.gd" id="1_gate"]
+[ext_resource type="PackedScene" path="res://assets/mini_dungeon/wall-opening.glb" id="2_arch"]
+[ext_resource type="PackedScene" path="res://assets/mini_dungeon/gate.glb" id="3_gate"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(1.5, 2.0, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jamb"]
+size = Vector3(0.32, 2.2, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_trigger"]
+size = Vector3(2.2, 2.0, 2.8)
+
+[node name="Gate" type="Node3D"]
+script = ExtResource("1_gate")
+
+[node name="WallOpening" parent="." instance=ExtResource("2_arch")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="GateModel" parent="." instance=ExtResource("3_gate")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="DoorBlocker" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorBlocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("BoxShape3D_door")
+
+[node name="LeftJamb" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftJamb"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 1.1, 0)
+shape = SubResource("BoxShape3D_jamb")
+
+[node name="RightJamb" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightJamb"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 1.1, 0)
+shape = SubResource("BoxShape3D_jamb")
+
+[node name="TriggerArea" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 2
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.3)
+shape = SubResource("BoxShape3D_trigger")
+
+[node name="StatusLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 0)
+billboard = 1
+shaded = false
+text = "Kilitli — Anahtar Gerekli"
+font_size = 42
+outline_size = 10
+
+[node name="UnlockLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.5)
+light_color = Color(1, 0.85, 0.35, 1)
+light_energy = 0.0
+omni_range = 4.5

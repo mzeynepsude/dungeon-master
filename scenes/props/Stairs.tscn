@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/stairs.gd" id="1_stairs"]
+[ext_resource type="PackedScene" path="res://assets/mini_dungeon/stairs.glb" id="2_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stairs"]
+size = Vector3(1.6, 1.8, 1.6)
+
+[node name="Stairs" type="Area3D"]
+collision_layer = 8
+collision_mask = 2
+monitoring = true
+monitorable = false
+script = ExtResource("1_stairs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_stairs")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="ExitBeacon" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+light_color = Color(0.95, 1, 0.72, 1)
+light_energy = 2.2
+omni_range = 5.0

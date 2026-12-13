@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/breakable_prop.gd" id="1_breakable"]
+[ext_resource type="PackedScene" path="res://assets/mini_dungeon/pot.glb" id="2_pot"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pot"]
+radius = 0.52
+height = 0.86
+
+[node name="Pot" type="StaticBody3D"]
+collision_layer = 9
+collision_mask = 0
+script = ExtResource("1_breakable")
+debris_color = Color(0.68, 0.41, 0.28, 1)
+
+[node name="Model" parent="." instance=ExtResource("2_pot")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+shape = SubResource("CylinderShape3D_pot")
